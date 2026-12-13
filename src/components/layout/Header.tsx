@@ -144,7 +144,7 @@ const Header = () => {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
-              className="relative flex w-8 flex-col gap-1 md:hidden"
+              className="relative flex size-11 touch-manipulation flex-col items-center justify-center gap-1 rounded-full md:hidden"
             >
               <span
                 className={`block h-0.5 w-8 bg-neutral-100 transition-transform duration-300 motion-reduce:transition-none ${
@@ -216,7 +216,7 @@ const Header = () => {
                         : "border-transparent hover:border-neutral-100/20"
                     }`}
                   >
-                    <span className="type-body text-base opacity-50 w-8">
+                    <span className="type-body w-8 text-base opacity-50">
                       ({number})
                     </span>
                     <span className="">{label}</span>
