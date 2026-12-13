@@ -19,7 +19,7 @@ export default function App() {
     <ReactLenis root options={LENIS_OPTIONS}>
       <ScrollTriggerSync />
       <Header />
-      <main className="min-h-dvh w-full overflow-x-hidden bg-neutral-100 text-neutral-800">
+      <main className="min-h-dvh w-full overflow-x-clip bg-neutral-100 text-neutral-800">
         <Hero />
         <Gallery />
         <Invitation />
