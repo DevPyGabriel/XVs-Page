@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const MOBILE_QUERY = "(max-width: 639px)";
 
 const h1ClassName =
-  "max-w-220 text-center font-cossette-titre text-5xl max-[374px]:text-[2.5rem] xs:text-6xl font-semibold tracking-tight text-neutral-100 uppercase sm:text-7xl lg:text-8xl xl:max-w-340 xl:text-9xl leading-none";
+  "max-w-220 text-center font-cossette-titre text-5xl max-[389px]:text-[2.5rem] xs:text-6xl font-bold tracking-tight text-neutral-100 uppercase sm:text-7xl lg:text-8xl xl:max-w-340 xl:text-9xl leading-none";
 
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(

@@ -49,13 +49,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 103%;
+  width: 102%;
   height: 101%;
   pointer-events: none;
   will-change: transform;
   z-index: 1;
-}
-
-body {
-  font-family: "Cossette Texte", sans-serif;;
 }

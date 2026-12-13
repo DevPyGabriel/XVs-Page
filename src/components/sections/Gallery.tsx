@@ -103,13 +103,13 @@ const Gallery = () => {
           <div className="flex min-h-dvh w-full flex-col justify-between p-5 xs:p-6 md:p-8 lg:p-12">
             <div className="flex w-full flex-col items-start justify-between md:flex-row">
               <Copy blockColor="#262626">
-                <h2 className="w-fit font-cossette-titre text-5xl font-semibold tracking-tight uppercase xs:text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
+                <h2 className="w-fit font-cossette-titre text-5xl font-bold tracking-tight uppercase xs:text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
                   Tu tambien estas <br />
                   en esta historia
                 </h2>
               </Copy>
 
-              <div className="flex w-full items-start justify-end gap-8 pt-4 text-neutral-500 md:w-fit md:pt-0">
+              <div className="flex w-full items-start justify-end gap-8 pt-8 text-neutral-500 md:w-fit md:pt-0">
                 <Body triggerRef={sectionRef} y={40}>
                   <p className="font-cossette-texte text-sm leading-tight font-semibold tracking-tight xs:text-base md:hidden md:text-lg xl:text-2xl">
                     (01)
