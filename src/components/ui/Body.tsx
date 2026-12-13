@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface BodyProps extends React.ComponentPropsWithoutRef<"span"> {
+interface BodyProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Elemento que controla cuándo arranca la animación al hacer scroll. */
   triggerRef: React.RefObject<Element | null>;
   /** Punto del viewport donde se dispara la animación (por defecto, al 85%). */
@@ -33,32 +33,51 @@ const Body = ({
   style,
   ...spanProps
 }: BodyProps) => {
-  const spanRef = useRef<HTMLSpanElement>(null);
+  const elementRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (!spanRef.current) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const element = elementRef.current;
+      if (!element) return;
 
-      // Si el ref todavía no está montado, usamos el propio span como trigger.
-      const trigger = triggerRef.current ?? spanRef.current;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(element, { opacity: 1, y: 0 });
+        return;
+      }
 
-      gsap.from(spanRef.current, {
-        opacity: 0,
-        y,
-        duration,
-        delay,
-        ease,
-        onComplete: onRevealComplete,
-        scrollTrigger: {
+      const animation = gsap.fromTo(
+        element,
+        { opacity: 0, y },
+        {
+          opacity: 1,
+          y: 0,
+          duration,
+          delay,
+          ease,
+          paused: true,
+          onComplete: onRevealComplete,
+        },
+      );
+
+      let scrollTrigger: ReturnType<typeof ScrollTrigger.create> | undefined;
+      const frame = requestAnimationFrame(() => {
+        const trigger = triggerRef.current ?? element;
+        scrollTrigger = ScrollTrigger.create({
           trigger,
           start,
           once: true,
-        },
+          onEnter: () => animation.play(),
+        });
       });
+
+      return () => {
+        cancelAnimationFrame(frame);
+        scrollTrigger?.kill();
+        animation.kill();
+      };
     },
     {
-      scope: spanRef,
+      scope: elementRef,
       dependencies: [
         triggerRef,
         start,
@@ -68,14 +87,13 @@ const Body = ({
         ease,
         onRevealComplete,
       ],
-      revertOnUpdate: true,
     },
   );
 
   return (
-    <span
+    <div
       {...spanProps}
-      ref={spanRef}
+      ref={elementRef}
       className={["inline-block", className].filter(Boolean).join(" ")}
       style={{
         ...style,
@@ -83,7 +101,7 @@ const Body = ({
       }}
     >
       {children}
-    </span>
+    </div>
   );
 };
 

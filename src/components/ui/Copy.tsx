@@ -150,6 +150,7 @@ const Copy = ({
         }
 
         gsap.set(container, { opacity: 1 });
+        requestAnimationFrame(() => ScrollTrigger.refresh());
       };
 
       let splitDone = false;
