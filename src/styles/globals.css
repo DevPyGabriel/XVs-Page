@@ -38,6 +38,14 @@
   .type-body-lg {
     @apply text-sm leading-tight xs:text-base md:text-lg xl:text-2xl;
   }
+
+
+  .type-body-bold {
+    @apply font-bold tracking-tighter font-cossette-texte
+  }
+  .type-subheading {
+    @apply text-5xl uppercase font-bold font-cossette-titre tracking-tight
+  }
 }
 
 .background-image {

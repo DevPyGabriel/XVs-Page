@@ -33,7 +33,6 @@ const useIsMobile = () => {
 const Hero = () => {
   const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const hintBounceRef = useRef<gsap.core.Tween | null>(null);
 
@@ -41,20 +40,7 @@ const Hero = () => {
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (!sectionRef.current) return;
-      if (!headingRef.current) return;
       if (!hintRef.current) return;
-
-      gsap.to(headingRef.current, {
-        scale: 0.6,
-        opacity: 0.4,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "bottom 75%",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
 
       hintBounceRef.current = gsap.to(hintRef.current, {
         y: -8,
@@ -88,7 +74,7 @@ const Hero = () => {
         <div>
           <Copy key={isMobile ? "mobile" : "desktop"} blockColor="#f5f5f5">
             {isMobile ? (
-              <h1 ref={headingRef} className={h1ClassName}>
+              <h1 className={h1ClassName}>
                 <span className="block whitespace-nowrap">Los quince años</span>
                 <span className="block whitespace-nowrap">
                   se{" "}
@@ -121,7 +107,7 @@ const Hero = () => {
                 <span className="block whitespace-nowrap">buena compañía</span>
               </h1>
             ) : (
-              <h1 ref={headingRef} className={h1ClassName}>
+              <h1 className={h1ClassName}>
                 <span className="block">Los quince años se</span>
                 <span className="block">
                   cumplen{" "}

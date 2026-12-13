@@ -135,7 +135,7 @@ const Gallery = () => {
                   </div>
                 ))}
               </div>
-              <div className="type-body flex w-full items-center justify-between uppercase">
+              <div className="type-body-bold flex w-full items-center justify-between uppercase">
                 <span className="block">Samantha .F</span>
                 <span>
                   Desliza para ver mas (<span data-scroll-progress>100</span>%)

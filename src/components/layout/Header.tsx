@@ -210,7 +210,7 @@ const Header = () => {
                     data-menu-item
                     aria-current={isActive ? "location" : undefined}
                     onClick={closeMenu}
-                    className={`type-heading flex items-start gap-4 border-b py-2 text-4xl transition-colors duration-300 xs:text-5xl ${
+                    className={`type-subheading flex items-start gap-4 border-b py-2 transition-colors duration-300 ${
                       isActive
                         ? "border-neutral-100/20"
                         : "border-transparent hover:border-neutral-100/20"
