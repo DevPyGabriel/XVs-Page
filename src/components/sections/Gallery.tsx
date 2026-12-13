@@ -111,10 +111,10 @@ const Gallery = () => {
 
               <div className="flex w-full items-start justify-end gap-8 pt-8 text-neutral-500 md:w-fit md:pt-0">
                 <Body triggerRef={sectionRef} y={40}>
-                  <p className="type-body-lg md:hidden">(01)</p>
+                  <p className="type-body-lg type-body-bold md:hidden">(01)</p>
                 </Body>
                 <Body triggerRef={sectionRef} y={40} delay={0.1}>
-                  <p className="type-body-lg w-fit text-right uppercase md:pt-px">
+                  <p className="type-body-lg type-body-bold w-fit text-right uppercase md:pt-px">
                     Esto es solo el comienzo <br />
                     de una celebración que <br />
                     —no sería igual sin ti.

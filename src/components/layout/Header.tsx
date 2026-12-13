@@ -132,7 +132,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="fixed top-0 z-30 w-full mix-blend-difference">
+      <header className="absolute top-0 z-30 w-full">
         <div className="px-4 py-4 text-neutral-100 xs:px-6 md:px-8 lg:px-12">
           <div className="type-body flex w-full items-center justify-between md:items-start">
             <a href="#hero" className="uppercase" onClick={closeMenu}>
@@ -216,7 +216,7 @@ const Header = () => {
                         : "border-transparent hover:border-neutral-100/20"
                     }`}
                   >
-                    <span className="type-body text-base opacity-50">
+                    <span className="type-body text-base opacity-50 w-8">
                       ({number})
                     </span>
                     <span className="">{label}</span>
