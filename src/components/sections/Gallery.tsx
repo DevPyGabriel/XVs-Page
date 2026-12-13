@@ -103,7 +103,7 @@ const Gallery = () => {
           <div className="flex min-h-dvh w-full flex-col justify-between p-5 xs:p-6 md:p-8 lg:p-12">
             <div className="flex w-full flex-col items-start justify-between md:flex-row">
               <Copy blockColor="#262626">
-                <h2 className="w-fit font-cossette-titre text-5xl font-bold tracking-tight uppercase xs:text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
+                <h2 className="type-heading-lg w-fit">
                   Tu tambien estas <br />
                   en esta historia
                 </h2>
@@ -111,12 +111,10 @@ const Gallery = () => {
 
               <div className="flex w-full items-start justify-end gap-8 pt-8 text-neutral-500 md:w-fit md:pt-0">
                 <Body triggerRef={sectionRef} y={40}>
-                  <p className="font-cossette-texte text-sm leading-tight font-semibold tracking-tight xs:text-base md:hidden md:text-lg xl:text-2xl">
-                    (01)
-                  </p>
+                  <p className="type-body-lg md:hidden">(01)</p>
                 </Body>
                 <Body triggerRef={sectionRef} y={40} delay={0.1}>
-                  <p className="w-fit text-right font-cossette-texte text-sm leading-tight font-semibold tracking-tight uppercase xs:text-base md:pt-px md:text-lg xl:text-2xl">
+                  <p className="type-body-lg w-fit text-right uppercase md:pt-px">
                     Esto es solo el comienzo <br />
                     de una celebración que <br />
                     —no sería igual sin ti.
@@ -137,7 +135,7 @@ const Gallery = () => {
                   </div>
                 ))}
               </div>
-              <div className="flex w-full items-center justify-between font-cossette-texte font-semibold tracking-tight text-neutral-800 uppercase">
+              <div className="type-body flex w-full items-center justify-between uppercase">
                 <span className="block">Samantha .F</span>
                 <span>
                   Desliza para ver mas (<span data-scroll-progress>100</span>%)

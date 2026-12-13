@@ -9,6 +9,37 @@
   --breakpoint-xs: 480px;
 }
 
+/*
+ * Tipografía del sitio. Centralizada para que un cambio de peso, familia o
+ * tracking se aplique en todos los componentes sin tocarlos uno por uno.
+ * Al vivir en la capa de componentes, cualquier utilidad de Tailwind
+ * (por ejemplo text-6xl o uppercase) puede sobrescribirla en el JSX.
+ */
+@layer components {
+  /* Titulares, títulos de sección y navegación grande.
+     Cambiar aquí el peso o el tracking ajusta todos los titulares. */
+  .type-heading,
+  .type-heading-lg {
+    @apply font-cossette-titre font-bold tracking-tighter uppercase;
+  }
+
+  /* Escala estándar de los títulos de sección. */
+  .type-heading-lg {
+    @apply text-5xl xs:text-6xl md:text-7xl lg:text-8xl xl:text-9xl;
+  }
+
+  /* Texto estándar: familia, peso y tracking del cuerpo. */
+  .type-body,
+  .type-body-lg {
+    @apply font-cossette-texte font-normal tracking-tight;
+  }
+
+  /* Escala de párrafos y textos de apoyo dentro de las secciones. */
+  .type-body-lg {
+    @apply text-sm leading-tight xs:text-base md:text-lg xl:text-2xl;
+  }
+}
+
 .background-image {
   background-image:
     linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 50%) 100%),

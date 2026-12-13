@@ -134,7 +134,7 @@ const Header = () => {
     <>
       <header className="fixed top-0 z-30 w-full mix-blend-difference">
         <div className="px-4 py-4 text-neutral-100 xs:px-6 md:px-8 lg:px-12">
-          <div className="flex w-full items-center justify-between font-cossette-texte md:items-start">
+          <div className="type-body flex w-full items-center justify-between md:items-start">
             <a href="#hero" className="uppercase" onClick={closeMenu}>
               <span>Fernandez Family</span>
             </a>
@@ -159,7 +159,7 @@ const Header = () => {
             </button>
             <nav
               aria-label="Navegación principal"
-              className="hidden items-center gap-6 lg:gap-12 uppercase md:flex"
+              className="hidden items-center gap-6 uppercase md:flex lg:gap-12"
             >
               {navigationItems.map(({ href, number, label }) => {
                 const isActive = activeHref === href;
@@ -210,13 +210,13 @@ const Header = () => {
                     data-menu-item
                     aria-current={isActive ? "location" : undefined}
                     onClick={closeMenu}
-                    className={`flex items-start gap-4 border-b py-2 font-cossette-titre text-4xl tracking-tight uppercase transition-colors duration-300 xs:text-5xl ${
+                    className={`type-heading flex items-start gap-4 border-b py-2 text-4xl transition-colors duration-300 xs:text-5xl ${
                       isActive
                         ? "border-neutral-100/20"
                         : "border-transparent hover:border-neutral-100/20"
                     }`}
                   >
-                    <span className="font-cossette-texte tracking-tighter opacity-50 text-base">
+                    <span className="type-body text-base opacity-50">
                       ({number})
                     </span>
                     <span className="">{label}</span>
