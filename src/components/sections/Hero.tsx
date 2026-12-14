@@ -80,7 +80,7 @@ const Hero = () => {
                   se{" "}
                   <span className="inline-flex items-center">
                     <img
-                      src="https://images.unsplash.com/reserve/RONyPwknRQOO3ag4xf3R_Kinsey.jpg?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                      src="/images/hero-heading-image-1.avif"
                       alt="Celebración"
                       className="mr-0.5 ml-2 size-[0.8em] w-[1.5em] object-cover"
                     />
