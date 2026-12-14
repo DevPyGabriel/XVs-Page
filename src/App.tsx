@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { LENIS_OPTIONS } from "./lib/lenis";
 import Header from "./components/layout/Header";
 import Invitation from "./components/sections/Invitation";
+import Ubication from "./components/sections/Ubication";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +24,7 @@ export default function App() {
         <Hero />
         <Gallery />
         <Invitation />
+        <Ubication />
       </main>
     </ReactLenis>
   );

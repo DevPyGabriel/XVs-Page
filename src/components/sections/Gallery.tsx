@@ -109,7 +109,7 @@ const Gallery = () => {
                 </h2>
               </Copy>
 
-              <div className="flex w-full items-start justify-end gap-8 pt-8 text-neutral-500 md:w-fit md:pt-0">
+              <div className="flex w-full items-start justify-end gap-8 pt-4 sm:pt-8 text-neutral-500 md:w-fit md:pt-0">
                 <Body triggerRef={sectionRef} y={40}>
                   <p className="type-body-lg type-body-bold md:hidden">(01)</p>
                 </Body>
