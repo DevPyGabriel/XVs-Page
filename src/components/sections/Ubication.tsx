@@ -86,7 +86,7 @@ const Ubication = () => {
               src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[42dvh] w-full border-0 grayscale contrast-125 xs:h-[45dvh] md:h-[52dvh]"
+              className="h-[42dvh] w-full border-0 xs:h-[45dvh] md:h-[52dvh]"
             />
           </div>
         </div>
