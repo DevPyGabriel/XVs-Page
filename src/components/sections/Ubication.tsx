@@ -7,7 +7,6 @@ const Ubication = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const mapQuery = encodeURIComponent(eventLocation.mapQuery);
   const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-  const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <section
@@ -51,13 +50,15 @@ const Ubication = () => {
                   {eventLocation.venueName}
                 </p>
               </Body>
-              <Body triggerRef={sectionRef} y={30} delay={0.1}>
-                <p className="type-body-lg uppercase text-neutral-500">
-                  {eventLocation.address}
-                  <br />
-                  {eventLocation.city}
-                </p>
-              </Body>
+              {eventLocation.address || eventLocation.city ? (
+                <Body triggerRef={sectionRef} y={30} delay={0.1}>
+                  <p className="type-body-lg uppercase text-neutral-500">
+                    {eventLocation.address}
+                    {eventLocation.address && eventLocation.city ? <br /> : null}
+                    {eventLocation.city}
+                  </p>
+                </Body>
+              ) : null}
               {eventLocation.reference ? (
                 <Body triggerRef={sectionRef} y={30} delay={0.15}>
                   <p className="type-body-lg text-neutral-500">
@@ -69,7 +70,7 @@ const Ubication = () => {
 
             <Body triggerRef={sectionRef} y={30} delay={0.2}>
               <a
-                href={mapDirectionsUrl}
+                href={eventLocation.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="type-body-lg inline-flex min-h-11 w-fit touch-manipulation items-center justify-center bg-neutral-100 px-4 py-3 font-bold uppercase text-neutral-800 transition-colors duration-300 hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 motion-reduce:transition-none md:px-5"
@@ -93,7 +94,7 @@ const Ubication = () => {
         <div className="type-body-bold flex w-full items-center justify-between uppercase">
           <Body triggerRef={sectionRef}>
             <p className="text-neutral-100">
-              Ubicación / {eventLocation.city}
+              Ubicación / {eventLocation.venueName}
             </p>
           </Body>
           <Body triggerRef={sectionRef} delay={0.05}>
