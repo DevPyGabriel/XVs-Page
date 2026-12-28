@@ -41,7 +41,7 @@ const Invitation = () => {
         <div className="w-fit pt-4">
           <Copy blockColor="#262626">
             <p className="type-heading-lg w-fit">
-              07 Enero <br /> 8:00PM — 4:00AM
+              08 Enero <br /> 9:00PM — 3:00AM
             </p>
           </Copy>
         </div>
